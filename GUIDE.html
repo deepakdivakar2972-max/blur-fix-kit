@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Podcast blur fix guide</title>
+<meta name="claude:search" content="A one-page guide for video editors on fixing a soft-focus guest in 4K podcast footage. It lists what to automate, what a person must decide, and what never to automate, then gives the steps, commands, timings and a checklist. White page with teal panels and copyable command blocks.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eeee);--teal:light-dark(#0b5d63,#0f6a71);--rule:light-dark(#cfd6d6,#2c393b);--soft:light-dark(#eef4f4,#152124)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,section{padding:clamp(28px,4vw,56px) max(5vw,16px)}header>*,section>*{max-width:1160px;margin-inline:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin-block:0 16px}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:28px}h3{font-size:18px;margin:0 0 8px}
+p{max-width:68ch}.lead{font-size:18px;margin-inline:auto;max-width:1160px}.lead span{display:block;max-width:64ch}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.three div{background:var(--bg);padding:22px}.three .on{background:var(--teal);color:#fff}ul,ol{padding-left:1.2em;margin:0}li{margin-bottom:8px}
+.fig{background:var(--soft)}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}.nums b{display:block;font:400 34px/1.1 "Libre Caslon Text",Georgia,serif}
+.cmd{position:relative;margin:12px auto 24px}pre{margin:0;padding:16px 90px 16px 16px;background:var(--soft);border:1px solid var(--rule);overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace}
+button{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;border:0;background:var(--teal);color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--rule);vertical-align:top}
+</style></head><body>
+<header><h1>Automate the processing, not the judgement</h1>
+<p class="lead"><span>This kit reduces soft focus on one person in locked-off 4K interview footage and applies the matching grade. The script does the long, repeated work. An editor chooses the settings on a 5-second test and approves the result.</span></p>
+<div class="three">
+<div class="on"><h3>Automate</h3><ul><li>Finding the person in every frame</li><li>Removing compression blocks</li><li>Focus and head-motion recovery</li><li>Softening the background behind them</li><li>Grade, export and audio</li><li>The Before / After video</li><li>Checking that no frames are missing</li></ul></div>
+<div><h3>A person decides</h3><ul><li>Which camera and shots need it</li><li>The two boxes: the guest, and the background</li><li>Strength</li><li>Whether the grade suits the shot</li><li>Final approval, at full screen</li></ul></div>
+<div><h3>Never automate</h3><ul><li>Sending anything to the client</li><li>Overwriting or deleting originals</li><li>Uploading client footage to AI services</li><li>AI tools that redraw a face, without the client's approval</li><li>Reusing one shot's boxes on a different framing</li></ul></div>
+</div></header>
+<section class="fig"><h2>Plan for an overnight run</h2><div class="nums">
+<p><b>About 8½ hours</b>per camera for 1 hour of 4K at 25 fps, estimated from a 4-second test at 3 frames a second on an M4 Pro Mac. Windows speed depends on the PC.</p>
+<p><b>About 40 GB</b>per camera for the finished MP4. Keep 85 GB free, because the parts and the final file exist together at the end.</p>
+<p><b>Lock the edit first</b>If a camera is on screen for 15 minutes, fix only those shots: about 2 hours and 10 GB.</p></div></section>
+<section><h2>How to run it</h2>
+<h3>1. Set up once per computer</h3><p><b>Windows:</b> install Python 3.12 and ffmpeg, open a new PowerShell window in the kit folder, then run setup. It asks before downloading about 280 MB.</p>
+<div class="cmd"><pre>winget install Python.Python.3.12
+winget install Gyan.FFmpeg
+.\setup.bat</pre></div><p><b>Mac:</b> you need ffmpeg and Apple's command line tools. In Terminal, go to the kit folder and run:</p>
+<div class="cmd"><pre>bash setup.sh</pre></div>
+<h3>2. Save one still and note the two boxes</h3><p>Use the original camera file, not a WhatsApp copy. Open the still in Photoshop or Preview and read the pixel positions as left, top, right, bottom.</p>
+<div class="cmd"><pre>ffmpeg -ss 60 -i "MASTER.mp4" -frames:v 1 still.png</pre></div>
+<ul style="margin-bottom:24px"><li><b>Guest box:</b> holds the blurry person and nobody else, with room for them to move.</li><li><b>Soften box:</b> the background behind them. Its lower edge should stop where the sofa begins. Leave it out if the background is already softer than the person.</li></ul>
+<h3>3. Test 5 seconds</h3><p>These boxes are from one example shot. Change them for any other framing. This also makes a Before / After file. <b>On Windows</b>, in every command below use <code>.\fix.bat</code> in place of <code>bash fix.sh</code>, put the box numbers in quotes, and leave out <code>caffeinate -i</code>.</p>
+<div class="cmd"><pre>bash fix.sh "MASTER.mp4" test.mp4 --lut grade_wide.cube --guest 2560,0,3840,2160 --soften 2720,10,3840,1322 --start 60 --dur 5 --compare</pre></div>
+<h3>4. Run the full file</h3><p>Same command without the start, duration and compare options. If it stops, run it again and it carries on from the last finished 20-second part. <code>caffeinate</code> keeps the Mac awake.</p>
+<div class="cmd"><pre>caffeinate -i bash fix.sh "MASTER.mp4" "MASTER_fixed.mp4" --lut grade_wide.cube --guest 2560,0,3840,2160 --soften 2720,10,3840,1322</pre></div>
+<h3>Close-up camera</h3><p>One person fills the shot, so the guest box is the whole frame and there is no soften box.</p>
+<div class="cmd"><pre>caffeinate -i bash fix.sh "CLOSEUP.mp4" "CLOSEUP_fixed.mp4" --lut grade_closeup.cube --guest 0,0,3840,2160</pre></div></section>
+<section class="fig"><h2>If the test looks wrong</h2><table><tr><th>You see</th><th>Do this</th></tr>
+<tr><td>Crunchy or pixelated skin</td><td>Add <code>--strength 0.4</code>, or 0 for the gentlest</td></tr>
+<tr><td>A second person looks over-sharp</td><td>Shrink the guest box</td></tr>
+<tr><td>A visible line in the background</td><td>Move the soften box edge, usually the bottom one</td></tr>
+<tr><td>A tiny bright dot that never moves</td><td>Stuck pixel: add <code>--dead x,y</code></td></tr>
+<tr><td>Colours look too strong</td><td>The LUTs are for the original flat footage. Leave out <code>--lut</code> on graded clips</td></tr>
+<tr><td>You need a Premiere master</td><td>Add <code>--prores</code> and end the output name in .mov. Allow far more space: about 330 GB an hour</td></tr></table></section>
+<section><h2>Check before it goes out</h2><ul><li>Watch the Before / After at full screen, with sound.</li><li>Spot-check the start, the middle, the end and any fast movement.</li><li>Look at hair and hand edges for outlines, and at the face for flicker.</li><li>Confirm lip sync near the end of the file.</li><li>Tell the client if the background was softened.</li></ul>
+<h2 style="margin-top:40px">What it can't do</h2><p>It recovers mild blur. On our test shot the guest's face gained about 30% fine detail, and much of the visible improvement came from softening the leaves behind them. Fast hand and arm smears stay, and badly out-of-focus shots won't become sharp. It has been tested only on short clips from two locked-off 4K cameras, not yet on a full hour or a moving camera. The Windows version has not been run on a real Windows PC yet, so do the 5-second test first. On the next shoot, check focus on every seat at 100% zoom before recording.</p></section>
+<script>{for(const c of document.querySelectorAll('.cmd')){const b=document.createElement('button');b.textContent='Copy';b.onclick=()=>navigator.clipboard.writeText(c.querySelector('pre').textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{b.textContent='Select it'});c.append(b)}}</script>
+</body></html>
