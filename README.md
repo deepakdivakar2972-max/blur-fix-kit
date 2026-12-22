@@ -11,9 +11,9 @@ Reduces soft focus on one person in locked-off 4K podcast footage and applies th
 ```
 Clone https://github.com/deepakdivakar2972-max/blur-fix-kit and follow its README to fix the blur in my footage.
 
-Video: [drag the video file here]
+Video: [paste the video file path]
 Blurry person: [for example, the guest on the right]
-Save to: [drag a folder here]
+Save to: [paste a folder path]
 
 Do a 5-second test first and wait for my OK. Never change the original or upload it anywhere.
 ```
