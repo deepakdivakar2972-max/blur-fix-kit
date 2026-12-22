@@ -2,21 +2,29 @@
 
 Reduces soft focus on one person in locked-off 4K podcast footage and applies the matching grade. Runs on Mac and Windows. Footage stays on your computer and originals are never changed.
 
-## Easiest way: ask Claude
+## Quick start (3 steps)
 
-Start a Claude Code session on your own computer (not a cloud session) in an empty folder and paste:
+**1.** Open **Claude Code** on your computer (Mac or Windows) in any empty folder.
+
+**2.** Copy this, fill in the 3 blanks, and send it:
 
 ```
-Clone https://github.com/deepakdivakar2972-max/blur-fix-kit (or pull the latest if I already have it). Read its README.md and use that kit to fix the blur in my footage.
+Clone https://github.com/deepakdivakar2972-max/blur-fix-kit and follow its README to fix the blur in my footage.
 
-I am on: [Windows or Mac]
-Master camera: [file path]
-Close-up camera: [file path]
+Video: [drag the video file here]
 Blurry person: [for example, the guest on the right]
-Save the results in: [folder path]
+Save to: [drag a folder here]
 
-Set up the kit if needed, and tell me what it will download before you start. Take a still from each camera and work out the guest and background boxes for my framing. First make only a 5-second Before / After for each camera and show me. Don't run the full video until I approve. Never change the originals, and don't upload the footage anywhere.
+Do a 5-second test first and wait for my OK. Never change the original or upload it anywhere.
 ```
+
+**3.** Watch the 5-second Before / After. If it looks good, type **Approved, run the full video**, then leave the computer on overnight.
+
+**Good to know:** use the original camera file, not a WhatsApp copy. The first time, Claude asks to install a few things: say yes. One hour of footage needs about 85 GB free. Send the result for approval before it goes to a client.
+
+---
+
+Everything below is for doing it by hand, or for Claude to follow.
 
 ## What to automate
 
